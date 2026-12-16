@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCarbonBatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    batchRkey: {
-      displayName: 'BatchRkey';
+    captureTimestamp: {
+      displayName: 'CaptureTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    batchUri: {
-      displayName: 'BatchUri';
+    co2Concentration: {
+      displayName: 'Co2Concentration';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,6 +41,12 @@ export namespace registerCarbonBatch {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,40 +59,34 @@ export namespace registerCarbonBatch {
       nullable: false;
       type: 'string';
     };
-    localOnlyStorageKey: {
-      displayName: 'LocalOnlyStorageKey';
+    isFixed: {
+      displayName: 'IsFixed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceStation: {
+      displayName: 'SourceStation';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    methodology: {
-      displayName: 'Methodology';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    releasedCreditsTotal: {
-      displayName: 'ReleasedCreditsTotal';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    remainingCredits: {
-      displayName: 'RemainingCredits';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    totalCredits: {
-      displayName: 'TotalCredits';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -95,48 +95,46 @@ export namespace registerCarbonBatch {
       nullable: false;
       type: 'string';
     };
-    vintage: {
-      displayName: 'Vintage';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
+  /**
+   * Registers a new CO₂ capture batch into the Koke primary-fixation layer.
+   */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchRkey: ActionParam.PrimitiveType<'string'>;
+    readonly captureTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly batchUri: ActionParam.PrimitiveType<'string'>;
+    readonly co2Concentration: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly localOnlyStorageKey: ActionParam.PrimitiveType<'string'>;
+    readonly isFixed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly methodology: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releasedCreditsTotal: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly remainingCredits: ActionParam.PrimitiveType<'double'>;
+    readonly sourceStation: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalCredits: ActionParam.PrimitiveType<'double'>;
-
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vintage: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Registers a new CO₂ capture batch into the Koke primary-fixation layer.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCarbonBatch.Params,
       options?: OP,
@@ -150,27 +148,31 @@ export namespace registerCarbonBatch {
 }
 
 /**
+ * Registers a new CO₂ capture batch into the Koke primary-fixation layer.
  *
- * @param {ActionParam.PrimitiveType<"string">} batchId
- * @param {ActionParam.PrimitiveType<"string">} batchRkey
- * @param {ActionParam.PrimitiveType<"string">} batchUri
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} captureTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} co2Concentration
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} localOnlyStorageKey
- * @param {ActionParam.PrimitiveType<"string">} methodology
- * @param {ActionParam.PrimitiveType<"double">} releasedCreditsTotal
- * @param {ActionParam.PrimitiveType<"double">} remainingCredits
- * @param {ActionParam.PrimitiveType<"double">} totalCredits
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFixed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceStation
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} vintage
  */
 export interface registerCarbonBatch extends ActionDefinition<registerCarbonBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCarbonBatch';
-    description: '';
+    description: 'Registers a new CO₂ capture batch into the Koke primary-fixation layer.';
     displayName: 'Register Carbon Batch';
     modifiedEntities: {
       CarbonBatch: {

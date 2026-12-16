@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CarbonRelease } from './CarbonRelease.js';
 import type { CarbonOffset } from './CarbonOffset.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,23 +18,32 @@ import type {
 
 export namespace OffsetProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'offsetCount'
-    | 'primaryMethodology'
-    | 'projectId'
+    | 'netOffset'
+    | 'ontologyVerificationState'
     | 'projectName'
-    | 'totalOffsetCredits'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly projectOffsets: CarbonOffset.ObjectSet;
+    readonly offsetRecords: CarbonOffset.ObjectSet;
+    readonly sourceRelease: $SingleLinkAccessor<CarbonRelease>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +59,12 @@ export namespace OffsetProject {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,21 +77,15 @@ export namespace OffsetProject {
     /**
      *   property status: active
      *
-     *   display name: 'OffsetCount'
+     *   display name: 'NetOffset'
      */
-    readonly offsetCount: $PropType['integer'] | undefined;
+    readonly netOffset: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrimaryMethodology'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly primaryMethodology: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProjectId'
-     */
-    readonly projectId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,15 @@ export namespace OffsetProject {
     /**
      *   property status: active
      *
-     *   display name: 'TotalOffsetCredits'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalOffsetCredits: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +137,16 @@ export interface OffsetProject extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OffsetProject';
-  primaryKeyApiName: 'projectId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OffsetProject.ObjectSet;
     props: OffsetProject.Props;
     linksType: OffsetProject.Links;
     strictProps: OffsetProject.StrictProps;
-    requiredProps: 'projectId';
+    requiredProps: 'entityId';
     apiName: 'OffsetProject';
-    description: 'Offset project ledger aggregating CarbonOffset records filtered by project in listOffsets.';
+    description: 'A project that tracks carbon offset activities and their net balance.';
     displayName: 'Offset Project';
     icon: {
       type: 'blueprint';
@@ -139,18 +155,25 @@ export interface OffsetProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projectOffsets: $ObjectMetadata.Link<CarbonOffset, true>;
+      offsetRecords: $ObjectMetadata.Link<CarbonOffset, true>;
+      sourceRelease: $ObjectMetadata.Link<CarbonRelease, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'projectId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +189,12 @@ export interface OffsetProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,21 +207,15 @@ export interface OffsetProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OffsetCount'
+       *   display name: 'NetOffset'
        */
-      offsetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      netOffset: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrimaryMethodology'
+       *   display name: 'OntologyVerificationState'
        */
-      primaryMethodology: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProjectId'
-       */
-      projectId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +225,15 @@ export interface OffsetProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalOffsetCredits'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalOffsetCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +249,7 @@ export interface OffsetProject extends $ObjectTypeDefinition {
     };
     rid: 'ri.OffsetProject';
     status: 'ACTIVE';
-    titleProperty: 'projectName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +259,7 @@ export const OffsetProject = {
   type: 'object',
   apiName: 'OffsetProject',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'projectId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OffsetProject',

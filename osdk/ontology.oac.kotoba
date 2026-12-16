@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-koke
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kokecarbonregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-koke")
+  (:iri-base "https://itonami.cloud/ns/koke-carbon-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :koke-carbon-registry/CarbonBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/co2Concentration :koke-carbon-registry/captureTimestamp :koke-carbon-registry/sourceStation :koke-carbon-registry/isFixed])
+    (:invariant "A CarbonBatch must pass KokeCharterGate verification before fixation is permitted.")
+    (:meaning "Primary fixation layer that converts external CO₂ signals into structured glucose vertices."))
+
+  (class :koke-carbon-registry/CarbonRelease
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/releasedAmount :koke-carbon-registry/releaseTimestamp :koke-carbon-registry/releaseMethod])
+    (:invariant "Net offset must equal sum of offsets minus sum of releases for any given OffsetProject.")
+    (:meaning "Tracks net carbon balance across batches, releases, and offsets."))
+
+  (class :koke-carbon-registry/OffsetProject
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/projectName :koke-carbon-registry/netOffset :koke-carbon-registry/status])
+    (:invariant "A KokeCharterGate must produce a KokeGateReceipt with a matching executionMode before any downstream action executes.")
+    (:meaning "Enforces charter compliance and execution mode binding before carbon operations."))
+
+  (class :koke-carbon-registry/CarbonOffset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/offsetAmount :koke-carbon-registry/offsetTimestamp :koke-carbon-registry/verificationLevel])
+    (:invariant "All CarbonBatch, CarbonRelease, and CarbonOffset records must reside in the local store (key itonami.koke.v1) with zero external operations")
+    (:meaning "Ensures all carbon records are stored locally on-device with no external transmission."))
+
+  (class :koke-carbon-registry/KokeCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/gateVerdict :koke-carbon-registry/evaluationTimestamp :koke-carbon-registry/isBinding])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance gate that validates charter compliance before carbon operations proceed."))
+
+  (class :koke-carbon-registry/KokeGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :koke-carbon-registry/entityId)
+    (:required [:koke-carbon-registry/entityId :koke-carbon-registry/receiptDigest :koke-carbon-registry/issuedTimestamp :koke-carbon-registry/statusLabel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable receipt documenting the outcome of a charter gate evaluation."))
+
+  (relation :koke-carbon-registry/batchContainsRelease
+    (:from :koke-carbon-registry/CarbonBatch)
+    (:to :koke-carbon-registry/CarbonRelease)
+    (:foreign-key :koke-carbon-registry/entityId))
+
+  (relation :koke-carbon-registry/releaseOffsetProject
+    (:from :koke-carbon-registry/CarbonRelease)
+    (:to :koke-carbon-registry/OffsetProject)
+    (:foreign-key :koke-carbon-registry/entityId))
+
+  (relation :koke-carbon-registry/projectContainsOffset
+    (:from :koke-carbon-registry/OffsetProject)
+    (:to :koke-carbon-registry/CarbonOffset)
+    (:foreign-key :koke-carbon-registry/entityId))
+
+  (relation :koke-carbon-registry/gateEvaluatesBatch
+    (:from :koke-carbon-registry/KokeCharterGate)
+    (:to :koke-carbon-registry/CarbonBatch)
+    (:foreign-key :koke-carbon-registry/entityId))
+
+  (relation :koke-carbon-registry/gateIssuesReceipt
+    (:from :koke-carbon-registry/KokeCharterGate)
+    (:to :koke-carbon-registry/KokeGateReceipt)
+    (:foreign-key :koke-carbon-registry/entityId))
+
+  (cross-relation :koke-carbon-registry/kokeCarbonRegistryToRepositoryAnchor
+    (:from :koke-carbon-registry/CarbonBatch)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :koke-carbon-registry/repositoryAnchorId))
+
+  (cross-relation :koke-carbon-registry/kokeCarbonRegistryToCanonicalParent
+    (:from :koke-carbon-registry/CarbonBatch)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :koke-carbon-registry/canonicalTargetId))
+
+  (action :koke-carbon-registry/register-carbon-batch
+    (:target :koke-carbon-registry/CarbonBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new CO₂ capture batch into the Koke primary-fixation layer."))
+
+  (action :koke-carbon-registry/release-carbon-credits
+    (:target :koke-carbon-registry/CarbonRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a carbon release event from a registered batch."))
+
+  (action :koke-carbon-registry/register-offset-project
+    (:target :koke-carbon-registry/OffsetProject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new offset project to track carbon offset activities."))
+
+  (action :koke-carbon-registry/verify-koke-charter-gate
+    (:target :koke-carbon-registry/KokeCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates charter compliance for a carbon operation and records the verdict."))
+
+  (action :koke-carbon-registry/record-carbon-offset
+    (:target :koke-carbon-registry/CarbonOffset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs an individual carbon offset entry against a project."))
+
+)

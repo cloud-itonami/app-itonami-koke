@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CarbonBatch } from './CarbonBatch.js';
-import type { CarbonOffset } from './CarbonOffset.js';
+import type { OffsetProject } from './OffsetProject.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +18,22 @@ import type {
 
 export namespace CarbonRelease {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'offsetCreditsTotal'
-    | 'releasedCredits'
-    | 'releaseId'
-    | 'releaseRkey'
-    | 'releaseUri'
-    | 'remainingReleasedCredits'
+    | 'ontologyVerificationState'
+    | 'releasedAmount'
+    | 'releaseMethod'
+    | 'releaseTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carbonOffsets: CarbonOffset.ObjectSet;
+    readonly offsetProjects: OffsetProject.ObjectSet;
     readonly sourceBatch: $SingleLinkAccessor<CarbonBatch>;
   }
 
@@ -41,9 +41,9 @@ export namespace CarbonRelease {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +59,12 @@ export namespace CarbonRelease {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +77,33 @@ export namespace CarbonRelease {
     /**
      *   property status: active
      *
-     *   display name: 'OffsetCreditsTotal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly offsetCreditsTotal: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleasedCredits'
+     *   display name: 'ReleasedAmount'
      */
-    readonly releasedCredits: $PropType['double'] | undefined;
+    readonly releasedAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'ReleaseMethod'
      */
-    readonly releaseId: $PropType['string'];
+    readonly releaseMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseRkey'
+     *   display name: 'ReleaseTimestamp'
      */
-    readonly releaseRkey: $PropType['string'] | undefined;
+    readonly releaseTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseUri'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly releaseUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RemainingReleasedCredits'
-     */
-    readonly remainingReleasedCredits: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +137,16 @@ export interface CarbonRelease extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CarbonRelease';
-  primaryKeyApiName: 'releaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CarbonRelease.ObjectSet;
     props: CarbonRelease.Props;
     linksType: CarbonRelease.Links;
     strictProps: CarbonRelease.StrictProps;
-    requiredProps: 'releaseId';
+    requiredProps: 'entityId';
     apiName: 'CarbonRelease';
-    description: 'Carbon credit release record (cloud.itonami.koke.release) drawn from a registered CarbonBatch via releaseCarbon with idempotent rkey release-{slug}.';
+    description: 'A record of carbon released back into the environment from a batch.';
     displayName: 'Carbon Release';
     icon: {
       type: 'blueprint';
@@ -155,25 +155,25 @@ export interface CarbonRelease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carbonOffsets: $ObjectMetadata.Link<CarbonOffset, true>;
+      offsetProjects: $ObjectMetadata.Link<OffsetProject, true>;
       sourceBatch: $ObjectMetadata.Link<CarbonBatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'releaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +189,12 @@ export interface CarbonRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +207,33 @@ export interface CarbonRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OffsetCreditsTotal'
+       *   display name: 'OntologyVerificationState'
        */
-      offsetCreditsTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleasedCredits'
+       *   display name: 'ReleasedAmount'
        */
-      releasedCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      releasedAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'ReleaseMethod'
        */
-      releaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      releaseMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseRkey'
+       *   display name: 'ReleaseTimestamp'
        */
-      releaseRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      releaseTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseUri'
+       *   display name: 'RepositoryAnchorId'
        */
-      releaseUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RemainingReleasedCredits'
-       */
-      remainingReleasedCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +249,7 @@ export interface CarbonRelease extends $ObjectTypeDefinition {
     };
     rid: 'ri.CarbonRelease';
     status: 'ACTIVE';
-    titleProperty: 'releaseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +259,7 @@ export const CarbonRelease = {
   type: 'object',
   apiName: 'CarbonRelease',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'releaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CarbonRelease',

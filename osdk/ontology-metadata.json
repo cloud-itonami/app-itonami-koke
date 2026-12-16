@@ -2,7 +2,7 @@
   "actionTypes": {
     "record-carbon-offset": {
       "apiName": "record-carbon-offset",
-      "description": "",
+      "description": "Logs an individual carbon offset entry against a project.",
       "displayName": "Record Carbon Offset",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -35,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,58 +109,49 @@
             }
           }
         },
-        "offsetCredits": {
+        "offsetAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "OffsetCredits",
+          "displayName": "OffsetAmount",
           "required": true,
           "typeClasses": []
         },
-        "offsetId": {
+        "offsetTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OffsetTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OffsetId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "offsetRkey": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OffsetRkey",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "offsetUri": {
+        "updatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "OffsetUri",
-          "required": true,
-          "typeClasses": []
-        },
-        "project": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Project",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReleaseId",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -160,6 +160,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationLevel",
           "required": true,
           "typeClasses": []
         }
@@ -169,7 +178,7 @@
     },
     "register-carbon-batch": {
       "apiName": "register-carbon-batch",
-      "description": "",
+      "description": "Registers a new CO₂ capture batch into the Koke primary-fixation layer.",
       "displayName": "Register Carbon Batch",
       "operations": [
         {
@@ -178,30 +187,30 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "captureTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CaptureTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "batchRkey": {
+        "co2Concentration": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "BatchRkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchUri",
+          "displayName": "Co2Concentration",
           "required": true,
           "typeClasses": []
         },
@@ -220,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,48 +303,39 @@
             }
           }
         },
-        "localOnlyStorageKey": {
+        "isFixed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFixed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocalOnlyStorageKey",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "methodology": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Methodology",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "releasedCreditsTotal": {
+        "sourceStation": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReleasedCreditsTotal",
-          "required": true,
-          "typeClasses": []
-        },
-        "remainingCredits": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RemainingCredits",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalCredits": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalCredits",
+          "displayName": "SourceStation",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +345,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -347,15 +356,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vintage": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Vintage",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-carbon-batch",
@@ -363,7 +363,7 @@
     },
     "register-offset-project": {
       "apiName": "register-offset-project",
-      "description": "",
+      "description": "Creates a new offset project to track carbon offset activities.",
       "displayName": "Register Offset Project",
       "operations": [
         {
@@ -372,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -387,6 +396,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,31 +470,22 @@
             }
           }
         },
-        "offsetCount": {
+        "netOffset": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "OffsetCount",
+          "displayName": "NetOffset",
           "required": true,
           "typeClasses": []
         },
-        "primaryMethodology": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrimaryMethodology",
-          "required": true,
-          "typeClasses": []
-        },
-        "projectId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProjectId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "projectName": {
@@ -488,12 +497,21 @@
           "required": true,
           "typeClasses": []
         },
-        "totalOffsetCredits": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalOffsetCredits",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +521,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -521,7 +539,7 @@
     },
     "release-carbon-credits": {
       "apiName": "release-carbon-credits",
-      "description": "",
+      "description": "Records a carbon release event from a registered batch.",
       "displayName": "Release Carbon Credits",
       "operations": [
         {
@@ -530,13 +548,13 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -557,6 +575,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -619,58 +646,49 @@
             }
           }
         },
-        "offsetCreditsTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "OffsetCreditsTotal",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "releaseRkey": {
+        "releaseMethod": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseRkey",
+          "displayName": "ReleaseMethod",
           "required": true,
           "typeClasses": []
         },
-        "releaseUri": {
+        "releaseTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReleaseTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "releasedAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReleasedAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseUri",
-          "required": true,
-          "typeClasses": []
-        },
-        "releasedCredits": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ReleasedCredits",
-          "required": true,
-          "typeClasses": []
-        },
-        "remainingReleasedCredits": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RemainingReleasedCredits",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +697,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -697,7 +715,7 @@
     },
     "verify-koke-charter-gate": {
       "apiName": "verify-koke-charter-gate",
-      "description": "",
+      "description": "Evaluates charter compliance for a carbon operation and records the verdict.",
       "displayName": "Verify Koke Charter Gate",
       "operations": [
         {
@@ -706,12 +724,21 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -724,12 +751,21 @@
           "required": true,
           "typeClasses": []
         },
-        "evaluatedAt": {
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EvaluatedAt",
+          "displayName": "EvaluationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -760,104 +796,12 @@
             }
           }
         },
-        "executionPlane": {
+        "gateVerdict": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "failureReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FailureReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "KK1",
-                    "value": "KK1"
-                  },
-                  {
-                    "displayName": "KK2",
-                    "value": "KK2"
-                  },
-                  {
-                    "displayName": "KK3",
-                    "value": "KK3"
-                  },
-                  {
-                    "displayName": "KK4",
-                    "value": "KK4"
-                  },
-                  {
-                    "displayName": "KK5",
-                    "value": "KK5"
-                  },
-                  {
-                    "displayName": "KK6",
-                    "value": "KK6"
-                  },
-                  {
-                    "displayName": "KK7",
-                    "value": "KK7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateTitle",
+          "displayName": "GateVerdict",
           "required": true,
           "typeClasses": []
         },
@@ -896,13 +840,40 @@
             }
           }
         },
-        "invariantSummary": {
+        "isBinding": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBinding",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvariantSummary",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -913,33 +884,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         }
       },
       "rid": "ri.action.verify-koke-charter-gate",
@@ -948,117 +892,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "KokeGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "KokeGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-koke (Koke Carbon Fixation & Offset) objects governed under charter gates KK1-KK7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Koke Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KokeGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.KokeGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CarbonBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1067,19 +1003,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "carbonReleases",
+          "apiName": "releases",
           "cardinality": "MANY",
-          "displayName": "Carbon Release",
-          "linkTypeRid": "ri.CarbonBatch.carbon-batch-to-release.CarbonRelease",
+          "displayName": "releases",
+          "linkTypeRid": "ri.CarbonBatch.batch-contains-release.CarbonRelease",
           "objectTypeApiName": "CarbonRelease",
           "status": "ACTIVE"
         },
         {
-          "apiName": "batchOffsets",
-          "cardinality": "MANY",
-          "displayName": "Batch Carbon Offset",
-          "linkTypeRid": "ri.CarbonBatch.carbon-batch-to-offset.CarbonOffset",
-          "objectTypeApiName": "CarbonOffset",
+          "apiName": "evaluatingGate",
+          "cardinality": "ONE",
+          "displayName": "evaluatingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KokeCharterGate.gate-evaluates-batch.CarbonBatch",
+          "objectTypeApiName": "KokeCharterGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.koke-carbon-registry-to-repository-anchor.CarbonBatch",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.koke-carbon-registry-to-canonical-parent.CarbonBatch",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1087,7 +1042,7 @@
         "aliases": [],
         "apiName": "CarbonBatch",
         "datasources": [],
-        "description": "Primary carbon fixation batch (cloud.itonami.koke.batch) registered via registerCarbon with totalCredits, vintage, methodology, and idempotent rkey batch-{slug}.",
+        "description": "A registered batch of captured CO₂ signal awaiting fixation into glucose vertex.",
         "displayName": "Carbon Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1095,38 +1050,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "batchId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.CarbonBatch.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbonBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchRkey": {
+          "captureTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "BatchRkey",
-            "rid": "ri.CarbonBatch.batchRkey",
+            "displayName": "CaptureTimestamp",
+            "rid": "ri.CarbonBatch.captureTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchUri": {
+          "co2Concentration": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "BatchUri",
-            "rid": "ri.CarbonBatch.batchUri",
+            "displayName": "Co2Concentration",
+            "rid": "ri.CarbonBatch.co2Concentration",
             "status": {
               "type": "active"
             },
@@ -1157,6 +1112,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CarbonBatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1181,60 +1148,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localOnlyStorageKey": {
+          "isFixed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFixed",
+            "rid": "ri.CarbonBatch.isFixed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocalOnlyStorageKey",
-            "rid": "ri.CarbonBatch.localOnlyStorageKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbonBatch.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "methodology": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Methodology",
-            "rid": "ri.CarbonBatch.methodology",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbonBatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releasedCreditsTotal": {
+          "sourceStation": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ReleasedCreditsTotal",
-            "rid": "ri.CarbonBatch.releasedCreditsTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "remainingCredits": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RemainingCredits",
-            "rid": "ri.CarbonBatch.remainingCredits",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalCredits": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalCredits",
-            "rid": "ri.CarbonBatch.totalCredits",
+            "displayName": "SourceStation",
+            "rid": "ri.CarbonBatch.sourceStation",
             "status": {
               "type": "active"
             },
@@ -1264,30 +1219,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vintage": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Vintage",
-            "rid": "ri.CarbonBatch.vintage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CarbonBatch",
         "status": "ACTIVE",
-        "titleProperty": "batchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CarbonOffset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1296,29 +1239,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRelease",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "Source Carbon Release",
-          "foreignKeyPropertyApiName": "releaseId",
-          "linkTypeRid": "ri.CarbonRelease.carbon-release-to-offset.CarbonOffset",
-          "objectTypeApiName": "CarbonRelease",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "originBatch",
-          "cardinality": "ONE",
-          "displayName": "Origin Carbon Batch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.CarbonBatch.carbon-batch-to-offset.CarbonOffset",
-          "objectTypeApiName": "CarbonBatch",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "offsetProject",
-          "cardinality": "ONE",
-          "displayName": "Offset Project",
-          "foreignKeyPropertyApiName": "project",
-          "linkTypeRid": "ri.OffsetProject.offset-project-to-offset.CarbonOffset",
+          "displayName": "parentProject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OffsetProject.project-contains-offset.CarbonOffset",
           "objectTypeApiName": "OffsetProject",
           "status": "ACTIVE"
         }
@@ -1327,22 +1252,22 @@
         "aliases": [],
         "apiName": "CarbonOffset",
         "datasources": [],
-        "description": "Carbon credit offset record (cloud.itonami.koke.offset) recorded against a CarbonRelease and OffsetProject via recordOffset with idempotent rkey offset-{slug}.",
-        "displayName": "Carbon Offset",
+        "description": "An individual offset entry linking a release to a project.",
+        "displayName": "Carbon Offset Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "offsetId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.CarbonOffset.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbonOffset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1373,6 +1298,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CarbonOffset.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1397,72 +1334,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetCredits": {
+          "offsetAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "OffsetCredits",
-            "rid": "ri.CarbonOffset.offsetCredits",
+            "displayName": "OffsetAmount",
+            "rid": "ri.CarbonOffset.offsetAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetId": {
+          "offsetTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "OffsetId",
-            "rid": "ri.CarbonOffset.offsetId",
+            "displayName": "OffsetTimestamp",
+            "rid": "ri.CarbonOffset.offsetTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetRkey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OffsetRkey",
-            "rid": "ri.CarbonOffset.offsetRkey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbonOffset.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetUri": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OffsetUri",
-            "rid": "ri.CarbonOffset.offsetUri",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbonOffset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "project": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Project",
-            "rid": "ri.CarbonOffset.project",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReleaseId",
-            "rid": "ri.CarbonOffset.releaseId",
+            "displayName": "UpdatedAt",
+            "rid": "ri.CarbonOffset.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1480,18 +1405,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationLevel",
+            "rid": "ri.CarbonOffset.verificationLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CarbonOffset",
         "status": "ACTIVE",
-        "titleProperty": "offsetId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CarbonRelease": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1502,18 +1439,18 @@
         {
           "apiName": "sourceBatch",
           "cardinality": "ONE",
-          "displayName": "Source Carbon Batch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.CarbonBatch.carbon-batch-to-release.CarbonRelease",
+          "displayName": "sourceBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CarbonBatch.batch-contains-release.CarbonRelease",
           "objectTypeApiName": "CarbonBatch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "carbonOffsets",
+          "apiName": "offsetProjects",
           "cardinality": "MANY",
-          "displayName": "Carbon Offset",
-          "linkTypeRid": "ri.CarbonRelease.carbon-release-to-offset.CarbonOffset",
-          "objectTypeApiName": "CarbonOffset",
+          "displayName": "offsetProjects",
+          "linkTypeRid": "ri.CarbonRelease.release-offset-project.OffsetProject",
+          "objectTypeApiName": "OffsetProject",
           "status": "ACTIVE"
         }
       ],
@@ -1521,7 +1458,7 @@
         "aliases": [],
         "apiName": "CarbonRelease",
         "datasources": [],
-        "description": "Carbon credit release record (cloud.itonami.koke.release) drawn from a registered CarbonBatch via releaseCarbon with idempotent rkey release-{slug}.",
+        "description": "A record of carbon released back into the environment from a batch.",
         "displayName": "Carbon Release",
         "icon": {
           "color": "#2D72D2",
@@ -1529,14 +1466,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "releaseId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.CarbonRelease.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbonRelease.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1567,6 +1504,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CarbonRelease.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1591,72 +1540,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetCreditsTotal": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OffsetCreditsTotal",
-            "rid": "ri.CarbonRelease.offsetCreditsTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.CarbonRelease.releaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbonRelease.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseRkey": {
+          "releaseMethod": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseRkey",
-            "rid": "ri.CarbonRelease.releaseRkey",
+            "displayName": "ReleaseMethod",
+            "rid": "ri.CarbonRelease.releaseMethod",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseUri": {
+          "releaseTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReleaseTimestamp",
+            "rid": "ri.CarbonRelease.releaseTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releasedAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReleasedAmount",
+            "rid": "ri.CarbonRelease.releasedAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseUri",
-            "rid": "ri.CarbonRelease.releaseUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releasedCredits": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ReleasedCredits",
-            "rid": "ri.CarbonRelease.releasedCredits",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "remainingReleasedCredits": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RemainingReleasedCredits",
-            "rid": "ri.CarbonRelease.remainingReleasedCredits",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbonRelease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1690,14 +1627,14 @@
         },
         "rid": "ri.CarbonRelease",
         "status": "ACTIVE",
-        "titleProperty": "releaseId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KokeCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1706,10 +1643,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "gateReceipts",
+          "apiName": "evaluatedBatches",
           "cardinality": "MANY",
-          "displayName": "Koke Gate Receipt",
-          "linkTypeRid": "ri.KokeCharterGate.koke-charter-gate-to-receipt.KokeGateReceipt",
+          "displayName": "evaluatedBatches",
+          "linkTypeRid": "ri.KokeCharterGate.gate-evaluates-batch.CarbonBatch",
+          "objectTypeApiName": "CarbonBatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "receipts",
+          "cardinality": "MANY",
+          "displayName": "receipts",
+          "linkTypeRid": "ri.KokeCharterGate.gate-issues-receipt.KokeGateReceipt",
           "objectTypeApiName": "KokeGateReceipt",
           "status": "ACTIVE"
         }
@@ -1718,7 +1663,7 @@
         "aliases": [],
         "apiName": "KokeCharterGate",
         "datasources": [],
-        "description": "Fail-closed Koke charter gate (KK1-KK7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, carbon fixation/offset invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.",
+        "description": "A governance gate that validates charter compliance before carbon operations proceed.",
         "displayName": "Koke Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1726,14 +1671,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.KokeCharterGate.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KokeCharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KokeCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1752,12 +1709,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evaluatedAt": {
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KokeCharterGate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EvaluatedAt",
-            "rid": "ri.KokeCharterGate.evaluatedAt",
+            "displayName": "EvaluationTimestamp",
+            "rid": "ri.KokeCharterGate.evaluationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1776,60 +1745,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
+          "gateVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KokeCharterGate.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.KokeCharterGate.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KokeCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.KokeCharterGate.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateTitle",
-            "rid": "ri.KokeCharterGate.gateTitle",
+            "displayName": "GateVerdict",
+            "rid": "ri.KokeCharterGate.gateVerdict",
             "status": {
               "type": "active"
             },
@@ -1848,12 +1769,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantSummary": {
+          "isBinding": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBinding",
+            "rid": "ri.KokeCharterGate.isBinding",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvariantSummary",
-            "rid": "ri.KokeCharterGate.invariantSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KokeCharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KokeCharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KokeCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1871,30 +1828,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KokeCharterGate.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KokeCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KokeGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1903,11 +1848,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "charterGate",
+          "apiName": "issuingGate",
           "cardinality": "ONE",
-          "displayName": "Koke Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.KokeCharterGate.koke-charter-gate-to-receipt.KokeGateReceipt",
+          "displayName": "issuingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KokeCharterGate.gate-issues-receipt.KokeGateReceipt",
           "objectTypeApiName": "KokeCharterGate",
           "status": "ACTIVE"
         }
@@ -1916,7 +1861,7 @@
         "aliases": [],
         "apiName": "KokeGateReceipt",
         "datasources": [],
-        "description": "Verifiable admission and execution receipt for a Koke charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "description": "An immutable receipt documenting the outcome of a charter gate evaluation.",
         "displayName": "Koke Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -1924,26 +1869,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
-          "actor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Actor",
-            "rid": "ri.KokeGateReceipt.actor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KokeGateReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunDigest": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DryRunDigest",
-            "rid": "ri.KokeGateReceipt.dryRunDigest",
+            "displayName": "CreatedAt",
+            "rid": "ri.KokeGateReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1962,48 +1907,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KokeGateReceipt.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.KokeGateReceipt.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KokeGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KokeGateReceipt.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.KokeGateReceipt.gateId",
             "status": {
               "type": "active"
             },
@@ -2022,36 +1943,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptId",
-            "rid": "ri.KokeGateReceipt.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordedAt": {
+          "issuedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.KokeGateReceipt.recordedAt",
+            "displayName": "IssuedTimestamp",
+            "rid": "ri.KokeGateReceipt.issuedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.KokeGateReceipt.targetId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KokeGateReceipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptDigest",
+            "rid": "ri.KokeGateReceipt.receiptDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KokeGateReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.KokeGateReceipt.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KokeGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2069,30 +2026,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KokeGateReceipt.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KokeGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OffsetProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KokeGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2101,10 +2046,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectOffsets",
+          "apiName": "sourceRelease",
+          "cardinality": "ONE",
+          "displayName": "sourceRelease",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CarbonRelease.release-offset-project.OffsetProject",
+          "objectTypeApiName": "CarbonRelease",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "offsetRecords",
           "cardinality": "MANY",
-          "displayName": "Project Carbon Offset",
-          "linkTypeRid": "ri.OffsetProject.offset-project-to-offset.CarbonOffset",
+          "displayName": "offsetRecords",
+          "linkTypeRid": "ri.OffsetProject.project-contains-offset.CarbonOffset",
           "objectTypeApiName": "CarbonOffset",
           "status": "ACTIVE"
         }
@@ -2113,7 +2067,7 @@
         "aliases": [],
         "apiName": "OffsetProject",
         "datasources": [],
-        "description": "Offset project ledger aggregating CarbonOffset records filtered by project in listOffsets.",
+        "description": "A project that tracks carbon offset activities and their net balance.",
         "displayName": "Offset Project",
         "icon": {
           "color": "#2D72D2",
@@ -2121,8 +2075,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "projectId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OffsetProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2141,6 +2107,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.OffsetProject.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.OffsetProject.entityId",
             "status": {
               "type": "active"
             },
@@ -2171,36 +2149,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offsetCount": {
+          "netOffset": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "OffsetCount",
-            "rid": "ri.OffsetProject.offsetCount",
+            "displayName": "NetOffset",
+            "rid": "ri.OffsetProject.netOffset",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "primaryMethodology": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrimaryMethodology",
-            "rid": "ri.OffsetProject.primaryMethodology",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "projectId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProjectId",
-            "rid": "ri.OffsetProject.projectId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OffsetProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2219,12 +2185,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalOffsetCredits": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalOffsetCredits",
-            "rid": "ri.OffsetProject.totalOffsetCredits",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OffsetProject.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.OffsetProject.status",
             "status": {
               "type": "active"
             },
@@ -2258,57 +2236,179 @@
         },
         "rid": "ri.OffsetProject",
         "status": "ACTIVE",
-        "titleProperty": "projectName"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kokeCarbonRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kokeCarbonRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.koke-carbon-registry-to-repository-anchor.CarbonBatch",
+          "objectTypeApiName": "CarbonBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kokeCarbonRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kokeCarbonRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.koke-carbon-registry-to-canonical-parent.CarbonBatch",
+          "objectTypeApiName": "CarbonBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "cloudItonamiKoke",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-koke (Koke Carbon Fixation & Offset): CarbonBatch -> CarbonRelease -> CarbonOffset <- OffsetProject, KK1-KK7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
-    "displayName": "Koke Carbon Fixation & Offset Ontology",
-    "rid": "ri.ontology.main.ontology.cloud-itonami-koke-v1"
+    "apiName": "cloudItonamiAppItonamiKoke",
+    "description": "Ontology for the Koke primary-fixation layer that registers, releases, and offsets carbon across local device records.",
+    "displayName": "Koke Carbon Registry",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-koke-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

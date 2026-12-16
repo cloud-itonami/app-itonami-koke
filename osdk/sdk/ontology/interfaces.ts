@@ -1,1 +1,1 @@
-export { KokeGovernedArtifact } from './interfaces/KokeGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';
