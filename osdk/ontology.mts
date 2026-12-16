@@ -1,17 +1,13 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  KOKE_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -27,457 +23,510 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredDbl = () => ({ customParameterType: "double" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: KokeGovernedArtifact
-export const kokeGovernedArtifact = defineInterface({
-  apiName: "KokeGovernedArtifact",
-  displayName: "Koke Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-koke (Koke Carbon Fixation & Offset) objects governed under charter gates KK1-KK7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: kokeGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: CarbonBatch (cloud.itonami.koke.batch)
-export const carbonBatch = defineObject({
+export const objCarbonBatch = defineObject({
   apiName: "CarbonBatch",
   displayName: "Carbon Batch",
-  pluralDisplayName: "Carbon Batches",
-  description:
-    "Primary carbon fixation batch (cloud.itonami.koke.batch) registered via registerCarbon with totalCredits, vintage, methodology, and idempotent rkey batch-{slug}.",
-  primaryKeyPropertyApiName: "batchId",
-  titlePropertyApiName: "batchId",
+  pluralDisplayName: "Carbon Batchs",
+  description: "A registered batch of captured CO₂ signal awaiting fixation into glucose vertex.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    batchId: str(),
-    batchUri: str(),
-    batchRkey: str(),
-    totalCredits: dbl(),
-    releasedCreditsTotal: dbl(),
-    remainingCredits: dbl(),
-    vintage: int(),
-    methodology: str(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    co2Concentration: dbl(),
+    captureTimestamp: ts(),
+    sourceStation: str(),
+    isFixed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 2/6: CarbonRelease (cloud.itonami.koke.release)
-export const carbonRelease = defineObject({
+export const objCarbonRelease = defineObject({
   apiName: "CarbonRelease",
   displayName: "Carbon Release",
   pluralDisplayName: "Carbon Releases",
-  description:
-    "Carbon credit release record (cloud.itonami.koke.release) drawn from a registered CarbonBatch via releaseCarbon with idempotent rkey release-{slug}.",
-  primaryKeyPropertyApiName: "releaseId",
-  titlePropertyApiName: "releaseId",
+  description: "A record of carbon released back into the environment from a batch.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    releaseId: str(),
-    releaseUri: str(),
-    releaseRkey: str(),
-    batchId: str(),
-    releasedCredits: dbl(),
-    offsetCreditsTotal: dbl(),
-    remainingReleasedCredits: dbl(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    releasedAmount: dbl(),
+    releaseTimestamp: ts(),
+    releaseMethod: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 3/6: CarbonOffset (cloud.itonami.koke.offset)
-export const carbonOffset = defineObject({
-  apiName: "CarbonOffset",
-  displayName: "Carbon Offset",
-  pluralDisplayName: "Carbon Offsets",
-  description:
-    "Carbon credit offset record (cloud.itonami.koke.offset) recorded against a CarbonRelease and OffsetProject via recordOffset with idempotent rkey offset-{slug}.",
-  primaryKeyPropertyApiName: "offsetId",
-  titlePropertyApiName: "offsetId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    offsetId: str(),
-    offsetUri: str(),
-    offsetRkey: str(),
-    releaseId: str(),
-    batchId: str(),
-    offsetCredits: dbl(),
-    project: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    createdAt: ts(),
-  },
-});
-
-// 4/6: OffsetProject (project filter dimension for listOffsets)
-export const offsetProject = defineObject({
+export const objOffsetProject = defineObject({
   apiName: "OffsetProject",
   displayName: "Offset Project",
   pluralDisplayName: "Offset Projects",
-  description:
-    "Offset project ledger aggregating CarbonOffset records filtered by project in listOffsets.",
-  primaryKeyPropertyApiName: "projectId",
-  titlePropertyApiName: "projectName",
+  description: "A project that tracks carbon offset activities and their net balance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    projectId: str(),
+    entityId: str(),
     projectName: str(),
-    primaryMethodology: str(),
-    totalOffsetCredits: dbl(),
-    offsetCount: int(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    netOffset: dbl(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 5/6: KokeCharterGate (KK1-KK7)
-export const kokeCharterGate = defineObject({
+export const objCarbonOffset = defineObject({
+  apiName: "CarbonOffset",
+  displayName: "Carbon Offset Record",
+  pluralDisplayName: "Carbon Offset Records",
+  description: "An individual offset entry linking a release to a project.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    offsetAmount: dbl(),
+    offsetTimestamp: ts(),
+    verificationLevel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKokeCharterGate = defineObject({
   apiName: "KokeCharterGate",
   displayName: "Koke Charter Gate",
   pluralDisplayName: "Koke Charter Gates",
-  description:
-    "Fail-closed Koke charter gate (KK1-KK7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, carbon fixation/offset invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance gate that validates charter compliance before carbon operations proceed.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    evaluatedAt: ts(),
+    entityId: str(),
+    gateVerdict: str(),
+    evaluationTimestamp: ts(),
+    isBinding: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: KokeGateReceipt
-export const kokeGateReceipt = defineObject({
+export const objKokeGateReceipt = defineObject({
   apiName: "KokeGateReceipt",
   displayName: "Koke Gate Receipt",
   pluralDisplayName: "Koke Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Koke charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+  description: "An immutable receipt documenting the outcome of a charter gate evaluation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    entityId: str(),
+    receiptDigest: str(),
+    issuedTimestamp: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkCarbonBatchToRelease = defineLink({
-  apiName: "carbonBatchToRelease",
+export const linkBatchContainsRelease = defineLink({
+  apiName: "batchContainsRelease",
   one: {
-    object: carbonBatch,
+    object: objCarbonBatch,
     metadata: {
-      apiName: "carbonReleases",
-      displayName: "Carbon Release",
-      pluralDisplayName: "Carbon Releases",
+      apiName: "releases",
+      displayName: "releases",
+      pluralDisplayName: "releases",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: carbonRelease,
+    object: objCarbonRelease,
     metadata: {
       apiName: "sourceBatch",
-      displayName: "Source Carbon Batch",
-      pluralDisplayName: "Source Carbon Batches",
+      displayName: "sourceBatch",
+      pluralDisplayName: "sourceBatch",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "batchId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCarbonReleaseToOffset = defineLink({
-  apiName: "carbonReleaseToOffset",
+export const linkReleaseOffsetProject = defineLink({
+  apiName: "releaseOffsetProject",
   one: {
-    object: carbonRelease,
+    object: objCarbonRelease,
     metadata: {
-      apiName: "carbonOffsets",
-      displayName: "Carbon Offset",
-      pluralDisplayName: "Carbon Offsets",
+      apiName: "offsetProjects",
+      displayName: "offsetProjects",
+      pluralDisplayName: "offsetProjects",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: carbonOffset,
+    object: objOffsetProject,
     metadata: {
       apiName: "sourceRelease",
-      displayName: "Source Carbon Release",
-      pluralDisplayName: "Source Carbon Releases",
+      displayName: "sourceRelease",
+      pluralDisplayName: "sourceRelease",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "releaseId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCarbonBatchToOffset = defineLink({
-  apiName: "carbonBatchToOffset",
+export const linkProjectContainsOffset = defineLink({
+  apiName: "projectContainsOffset",
   one: {
-    object: carbonBatch,
+    object: objOffsetProject,
     metadata: {
-      apiName: "batchOffsets",
-      displayName: "Batch Carbon Offset",
-      pluralDisplayName: "Batch Carbon Offsets",
+      apiName: "offsetRecords",
+      displayName: "offsetRecords",
+      pluralDisplayName: "offsetRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: carbonOffset,
+    object: objCarbonOffset,
     metadata: {
-      apiName: "originBatch",
-      displayName: "Origin Carbon Batch",
-      pluralDisplayName: "Origin Carbon Batches",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "batchId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkOffsetProjectToOffset = defineLink({
-  apiName: "offsetProjectToOffset",
+export const linkGateEvaluatesBatch = defineLink({
+  apiName: "gateEvaluatesBatch",
   one: {
-    object: offsetProject,
+    object: objKokeCharterGate,
     metadata: {
-      apiName: "projectOffsets",
-      displayName: "Project Carbon Offset",
-      pluralDisplayName: "Project Carbon Offsets",
+      apiName: "evaluatedBatches",
+      displayName: "evaluatedBatches",
+      pluralDisplayName: "evaluatedBatches",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: carbonOffset,
+    object: objCarbonBatch,
     metadata: {
-      apiName: "offsetProject",
-      displayName: "Offset Project",
-      pluralDisplayName: "Offset Projects",
+      apiName: "evaluatingGate",
+      displayName: "evaluatingGate",
+      pluralDisplayName: "evaluatingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "project",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkKokeCharterGateToReceipt = defineLink({
-  apiName: "kokeCharterGateToReceipt",
+export const linkGateIssuesReceipt = defineLink({
+  apiName: "gateIssuesReceipt",
   one: {
-    object: kokeCharterGate,
+    object: objKokeCharterGate,
     metadata: {
-      apiName: "gateReceipts",
-      displayName: "Koke Gate Receipt",
-      pluralDisplayName: "Koke Gate Receipts",
+      apiName: "receipts",
+      displayName: "receipts",
+      pluralDisplayName: "receipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: kokeGateReceipt,
+    object: objKokeGateReceipt,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Koke Charter Gate",
-      pluralDisplayName: "Koke Charter Gates",
+      apiName: "issuingGate",
+      displayName: "issuingGate",
+      pluralDisplayName: "issuingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kokeCarbonRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kokeCarbonRegistryGovernedRecords",
+      displayName: "kokeCarbonRegistryGovernedRecords",
+      pluralDisplayName: "kokeCarbonRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCarbonBatch,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kokeCarbonRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kokeCarbonRegistryDomainItems",
+      displayName: "kokeCarbonRegistryDomainItems",
+      pluralDisplayName: "kokeCarbonRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCarbonBatch,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterCarbonBatch = defineCreateObjectAction({
-  objectType: carbonBatch,
+  objectType: objCarbonBatch,
   apiName: "register-carbon-batch",
   displayName: "Register Carbon Batch",
+  description: "Registers a new CO₂ capture batch into the Koke primary-fixation layer.",
   status: "active",
   parameterConfiguration: {
-    batchId: requiredStr(),
-    batchUri: requiredStr(),
-    batchRkey: requiredStr(),
-    totalCredits: requiredDbl(),
-    releasedCreditsTotal: requiredDbl(),
-    remainingCredits: requiredDbl(),
-    vintage: requiredInt(),
-    methodology: requiredStr(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    co2Concentration: reqDbl(),
+    captureTimestamp: reqTs(),
+    sourceStation: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionReleaseCarbonCredits = defineCreateObjectAction({
-  objectType: carbonRelease,
+  objectType: objCarbonRelease,
   apiName: "release-carbon-credits",
   displayName: "Release Carbon Credits",
+  description: "Records a carbon release event from a registered batch.",
   status: "active",
   parameterConfiguration: {
-    releaseId: requiredStr(),
-    releaseUri: requiredStr(),
-    releaseRkey: requiredStr(),
-    batchId: requiredStr(),
-    releasedCredits: requiredDbl(),
-    offsetCreditsTotal: requiredDbl(),
-    remainingReleasedCredits: requiredDbl(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
-  },
-});
-
-export const actionRecordCarbonOffset = defineCreateObjectAction({
-  objectType: carbonOffset,
-  apiName: "record-carbon-offset",
-  displayName: "Record Carbon Offset",
-  status: "active",
-  parameterConfiguration: {
-    offsetId: requiredStr(),
-    offsetUri: requiredStr(),
-    offsetRkey: requiredStr(),
-    releaseId: requiredStr(),
-    batchId: requiredStr(),
-    offsetCredits: requiredDbl(),
-    project: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    releasedAmount: reqDbl(),
+    releaseTimestamp: reqTs(),
+    releaseMethod: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRegisterOffsetProject = defineCreateObjectAction({
-  objectType: offsetProject,
+  objectType: objOffsetProject,
   apiName: "register-offset-project",
   displayName: "Register Offset Project",
+  description: "Creates a new offset project to track carbon offset activities.",
   status: "active",
   parameterConfiguration: {
-    projectId: requiredStr(),
-    projectName: requiredStr(),
-    primaryMethodology: requiredStr(),
-    totalOffsetCredits: requiredDbl(),
-    offsetCount: requiredInt(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    projectName: reqStr(),
+    netOffset: reqDbl(),
+    status: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionVerifyKokeCharterGate = defineCreateObjectAction({
-  objectType: kokeCharterGate,
+  objectType: objKokeCharterGate,
   apiName: "verify-koke-charter-gate",
   displayName: "Verify Koke Charter Gate",
+  description: "Evaluates charter compliance for a carbon operation and records the verdict.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    gateCode: requiredChoice(KOKE_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    gateVerdict: reqStr(),
+    evaluationTimestamp: reqTs(),
+    isBinding: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordCarbonOffset = defineCreateObjectAction({
+  objectType: objCarbonOffset,
+  apiName: "record-carbon-offset",
+  displayName: "Record Carbon Offset",
+  description: "Logs an individual carbon offset entry against a project.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    offsetAmount: reqDbl(),
+    offsetTimestamp: reqTs(),
+    verificationLevel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

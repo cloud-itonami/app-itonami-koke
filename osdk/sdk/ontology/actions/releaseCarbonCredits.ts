@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseCarbonCredits {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,12 @@ export namespace releaseCarbonCredits {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,46 +47,40 @@ export namespace releaseCarbonCredits {
       nullable: false;
       type: 'string';
     };
-    offsetCreditsTotal: {
-      displayName: 'OffsetCreditsTotal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    releasedAmount: {
+      displayName: 'ReleasedAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    releasedCredits: {
-      displayName: 'ReleasedCredits';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    releaseId: {
-      displayName: 'ReleaseId';
+    releaseMethod: {
+      displayName: 'ReleaseMethod';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    releaseRkey: {
-      displayName: 'ReleaseRkey';
+    releaseTimestamp: {
+      displayName: 'ReleaseTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    releaseUri: {
-      displayName: 'ReleaseUri';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    remainingReleasedCredits: {
-      displayName: 'RemainingReleasedCredits';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -91,36 +91,42 @@ export namespace releaseCarbonCredits {
     };
   };
 
+  /**
+   * Records a carbon release event from a registered batch.
+   */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly offsetCreditsTotal: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releasedCredits: ActionParam.PrimitiveType<'double'>;
+    readonly releasedAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly releaseId: ActionParam.PrimitiveType<'string'>;
+    readonly releaseMethod: ActionParam.PrimitiveType<'string'>;
 
-    readonly releaseRkey: ActionParam.PrimitiveType<'string'>;
+    readonly releaseTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly releaseUri: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly remainingReleasedCredits: ActionParam.PrimitiveType<'double'>;
-
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Records a carbon release event from a registered batch.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseCarbonCredits.Params,
       options?: OP,
@@ -134,25 +140,30 @@ export namespace releaseCarbonCredits {
 }
 
 /**
+ * Records a carbon release event from a registered batch.
  *
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} offsetCreditsTotal
- * @param {ActionParam.PrimitiveType<"double">} releasedCredits
- * @param {ActionParam.PrimitiveType<"string">} releaseId
- * @param {ActionParam.PrimitiveType<"string">} releaseRkey
- * @param {ActionParam.PrimitiveType<"string">} releaseUri
- * @param {ActionParam.PrimitiveType<"double">} remainingReleasedCredits
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} releasedAmount
+ * @param {ActionParam.PrimitiveType<"string">} releaseMethod
+ * @param {ActionParam.PrimitiveType<"timestamp">} releaseTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface releaseCarbonCredits extends ActionDefinition<releaseCarbonCredits.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseCarbonCredits';
-    description: '';
+    description: 'Records a carbon release event from a registered batch.';
     displayName: 'Release Carbon Credits';
     modifiedEntities: {
       CarbonRelease: {

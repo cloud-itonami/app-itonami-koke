@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CarbonBatch } from './CarbonBatch.js';
 import type { KokeGateReceipt } from './KokeGateReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,31 +18,38 @@ import type {
 
 export namespace KokeCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'evaluatedAt'
+    | 'entityId'
+    | 'evaluationTimestamp'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'gateCode'
-    | 'gateId'
-    | 'gateTitle'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'invariantSummary'
-    | 'validationDigest'
-    | 'verdict';
+    | 'isBinding'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly gateReceipts: KokeGateReceipt.ObjectSet;
+    readonly evaluatedBatches: CarbonBatch.ObjectSet;
+    readonly receipts: KokeGateReceipt.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +59,15 @@ export namespace KokeCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedAt'
+     *   display name: 'EntityId'
      */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluationTimestamp'
+     */
+    readonly evaluationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,33 +77,9 @@ export namespace KokeCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GateVerdict'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateTitle'
-     */
-    readonly gateTitle: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,21 +89,33 @@ export namespace KokeCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'IsBinding'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly isBinding: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +137,16 @@ export interface KokeCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KokeCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KokeCharterGate.ObjectSet;
     props: KokeCharterGate.Props;
     linksType: KokeCharterGate.Links;
     strictProps: KokeCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'KokeCharterGate';
-    description: 'Fail-closed Koke charter gate (KK1-KK7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, carbon fixation/offset invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.';
+    description: 'A governance gate that validates charter compliance before carbon operations proceed.';
     displayName: 'Koke Charter Gate';
     icon: {
       type: 'blueprint';
@@ -153,24 +155,31 @@ export interface KokeCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateReceipts: $ObjectMetadata.Link<KokeGateReceipt, true>;
+      evaluatedBatches: $ObjectMetadata.Link<CarbonBatch, true>;
+      receipts: $ObjectMetadata.Link<KokeGateReceipt, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +189,15 @@ export interface KokeCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedAt'
+       *   display name: 'EntityId'
        */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluationTimestamp'
+       */
+      evaluationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,33 +207,9 @@ export interface KokeCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GateVerdict'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateTitle'
-       */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,25 +219,37 @@ export interface KokeCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'IsBinding'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KokeCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +259,7 @@ export const KokeCharterGate = {
   type: 'object',
   apiName: 'KokeCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KokeCharterGate',

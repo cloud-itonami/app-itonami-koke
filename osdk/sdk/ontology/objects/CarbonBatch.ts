@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CarbonRelease } from './CarbonRelease.js';
-import type { CarbonOffset } from './CarbonOffset.js';
+import type { KokeCharterGate } from './KokeCharterGate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,46 +20,47 @@ import type {
 
 export namespace CarbonBatch {
   export type PropertyKeys =
-    | 'batchId'
-    | 'batchRkey'
-    | 'batchUri'
+    | 'canonicalTargetId'
+    | 'captureTimestamp'
+    | 'co2Concentration'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'localOnlyStorageKey'
-    | 'methodology'
-    | 'releasedCreditsTotal'
-    | 'remainingCredits'
-    | 'totalCredits'
+    | 'isFixed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceStation'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vintage';
+    | 'validationDigest';
 
   export interface Links {
-    readonly batchOffsets: CarbonOffset.ObjectSet;
-    readonly carbonReleases: CarbonRelease.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evaluatingGate: $SingleLinkAccessor<KokeCharterGate>;
+    readonly releases: CarbonRelease.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchRkey'
+     *   display name: 'CaptureTimestamp'
      */
-    readonly batchRkey: $PropType['string'] | undefined;
+    readonly captureTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchUri'
+     *   display name: 'Co2Concentration'
      */
-    readonly batchUri: $PropType['string'] | undefined;
+    readonly co2Concentration: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,6 +76,12 @@ export namespace CarbonBatch {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,33 +94,27 @@ export namespace CarbonBatch {
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'IsFixed'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly isFixed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Methodology'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly methodology: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleasedCreditsTotal'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly releasedCreditsTotal: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RemainingCredits'
+     *   display name: 'SourceStation'
      */
-    readonly remainingCredits: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalCredits'
-     */
-    readonly totalCredits: $PropType['double'] | undefined;
+    readonly sourceStation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,12 +127,6 @@ export namespace CarbonBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Vintage'
-     */
-    readonly vintage: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -151,16 +148,16 @@ export interface CarbonBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CarbonBatch';
-  primaryKeyApiName: 'batchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CarbonBatch.ObjectSet;
     props: CarbonBatch.Props;
     linksType: CarbonBatch.Links;
     strictProps: CarbonBatch.StrictProps;
-    requiredProps: 'batchId';
+    requiredProps: 'entityId';
     apiName: 'CarbonBatch';
-    description: 'Primary carbon fixation batch (cloud.itonami.koke.batch) registered via registerCarbon with totalCredits, vintage, methodology, and idempotent rkey batch-{slug}.';
+    description: 'A registered batch of captured CO₂ signal awaiting fixation into glucose vertex.';
     displayName: 'Carbon Batch';
     icon: {
       type: 'blueprint';
@@ -169,37 +166,39 @@ export interface CarbonBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchOffsets: $ObjectMetadata.Link<CarbonOffset, true>;
-      carbonReleases: $ObjectMetadata.Link<CarbonRelease, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evaluatingGate: $ObjectMetadata.Link<KokeCharterGate, false>;
+      releases: $ObjectMetadata.Link<CarbonRelease, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchRkey'
+       *   display name: 'CaptureTimestamp'
        */
-      batchRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      captureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchUri'
+       *   display name: 'Co2Concentration'
        */
-      batchUri: $PropertyDef<'string', 'nullable', 'single'>;
+      co2Concentration: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +214,12 @@ export interface CarbonBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -227,33 +232,27 @@ export interface CarbonBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'IsFixed'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isFixed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Methodology'
+       *   display name: 'OntologyVerificationState'
        */
-      methodology: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleasedCreditsTotal'
+       *   display name: 'RepositoryAnchorId'
        */
-      releasedCreditsTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemainingCredits'
+       *   display name: 'SourceStation'
        */
-      remainingCredits: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalCredits'
-       */
-      totalCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      sourceStation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,16 +265,10 @@ export interface CarbonBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Vintage'
-       */
-      vintage: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CarbonBatch';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -285,7 +278,7 @@ export const CarbonBatch = {
   type: 'object',
   apiName: 'CarbonBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CarbonBatch',

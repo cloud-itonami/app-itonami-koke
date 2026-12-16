@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CarbonRelease } from './CarbonRelease.js';
-import type { CarbonBatch } from './CarbonBatch.js';
 import type { OffsetProject } from './OffsetProject.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,32 +17,31 @@ import type {
 
 export namespace CarbonOffset {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'offsetCredits'
-    | 'offsetId'
-    | 'offsetRkey'
-    | 'offsetUri'
-    | 'project'
-    | 'releaseId'
-    | 'validationDigest';
+    | 'offsetAmount'
+    | 'offsetTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest'
+    | 'verificationLevel';
 
   export interface Links {
-    readonly offsetProject: $SingleLinkAccessor<OffsetProject>;
-    readonly originBatch: $SingleLinkAccessor<CarbonBatch>;
-    readonly sourceRelease: $SingleLinkAccessor<CarbonRelease>;
+    readonly parentProject: $SingleLinkAccessor<OffsetProject>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,6 +57,12 @@ export namespace CarbonOffset {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -72,45 +75,45 @@ export namespace CarbonOffset {
     /**
      *   property status: active
      *
-     *   display name: 'OffsetCredits'
+     *   display name: 'OffsetAmount'
      */
-    readonly offsetCredits: $PropType['double'] | undefined;
+    readonly offsetAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OffsetId'
+     *   display name: 'OffsetTimestamp'
      */
-    readonly offsetId: $PropType['string'];
+    readonly offsetTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OffsetRkey'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly offsetRkey: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OffsetUri'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly offsetUri: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Project'
+     *   display name: 'UpdatedAt'
      */
-    readonly project: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseId'
-     */
-    readonly releaseId: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationLevel'
+     */
+    readonly verificationLevel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,17 +135,17 @@ export interface CarbonOffset extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CarbonOffset';
-  primaryKeyApiName: 'offsetId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CarbonOffset.ObjectSet;
     props: CarbonOffset.Props;
     linksType: CarbonOffset.Links;
     strictProps: CarbonOffset.StrictProps;
-    requiredProps: 'offsetId';
+    requiredProps: 'entityId';
     apiName: 'CarbonOffset';
-    description: 'Carbon credit offset record (cloud.itonami.koke.offset) recorded against a CarbonRelease and OffsetProject via recordOffset with idempotent rkey offset-{slug}.';
-    displayName: 'Carbon Offset';
+    description: 'An individual offset entry linking a release to a project.';
+    displayName: 'Carbon Offset Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +153,24 @@ export interface CarbonOffset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KokeGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      offsetProject: $ObjectMetadata.Link<OffsetProject, false>;
-      originBatch: $ObjectMetadata.Link<CarbonBatch, false>;
-      sourceRelease: $ObjectMetadata.Link<CarbonRelease, false>;
+      parentProject: $ObjectMetadata.Link<OffsetProject, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'offsetId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +186,12 @@ export interface CarbonOffset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,49 +204,49 @@ export interface CarbonOffset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OffsetCredits'
+       *   display name: 'OffsetAmount'
        */
-      offsetCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      offsetAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OffsetId'
+       *   display name: 'OffsetTimestamp'
        */
-      offsetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      offsetTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OffsetRkey'
+       *   display name: 'OntologyVerificationState'
        */
-      offsetRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OffsetUri'
+       *   display name: 'RepositoryAnchorId'
        */
-      offsetUri: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Project'
+       *   display name: 'UpdatedAt'
        */
-      project: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseId'
-       */
-      releaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationLevel'
+       */
+      verificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CarbonOffset';
     status: 'ACTIVE';
-    titleProperty: 'offsetId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +256,7 @@ export const CarbonOffset = {
   type: 'object',
   apiName: 'CarbonOffset',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'offsetId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CarbonOffset',
