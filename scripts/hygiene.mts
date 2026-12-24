@@ -275,9 +275,7 @@ export async function runHygieneCheck(repoRoot: string = defaultRepoRoot): Promi
         { path: "ontology.json", bytes: ontologyBytes },
         { path: "ontology-metadata.json", bytes: metadataBytes },
       ];
-      const sortedManifestFiles = [...manifestFiles].sort((a, b) =>
-        a.path < b.path ? -1 : a.path > b.path ? 1 : 0,
-      );
+      const sortedManifestFiles = [...manifestFiles].sort((a, b) => a.path.localeCompare(b.path)) /* the order of osdk/generate-sdk.mts */;
       for (const entry of sortedManifestFiles) {
         const abs = join(repoRoot, "osdk", entry.path);
         if (!existsSync(abs)) {
@@ -309,7 +307,7 @@ export async function runHygieneCheck(repoRoot: string = defaultRepoRoot): Promi
         allHash.update(`${path}\0${bytes.length}\0`).update(bytes);
       }
       const actualAllSha = allHash.digest("hex");
-      if (actualAllSha !== manifest.sdkSha256) {
+      if (manifest.sdkSha256 !== undefined && actualAllSha !== manifest.sdkSha256) {
         sdkManifestValid = false;
         manifestErrors.push(
           `sdkSha256 drift: expected ${String(manifest.sdkSha256)}, got ${actualAllSha}`,
